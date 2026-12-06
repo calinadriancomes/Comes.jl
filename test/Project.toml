@@ -1,0 +1,7 @@
+[deps]
+Comes = "58b02f45-3ad6-449d-a944-c4e37704be64"
+ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"

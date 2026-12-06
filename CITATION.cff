@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Comes.jl - COMES, COx with MEmory via Stable subordinators: recurrent events with memory, regression on an operational clock (Julia package)"
+abstract: >-
+  Julia package for regression models of recurrent events whose counting process runs on a random operational
+  clock, the inverse alpha-stable subordinator, with covariates on the operational rate: the memory model with a
+  constant or a flexible operational baseline, on exact or grid-recorded times, its competitors (gamma frailty,
+  Weibull trend, memory with frailty, a switching risk), the analysis protocol that decides between them,
+  diagnostics and simulators. The same models are implemented in the Python and R packages comes.
+type: software
+authors:
+  - family-names: Comes
+    given-names: Calin-Adrian
+    affiliation: "Department of Economic Sciences, Faculty of Economics and Law, George Emil Palade University of Medicine,
+      Pharmacy, Science and Technology of Targu Mures, 540142, Targu Mures, Mures County, Romania; Institute of National
+      Economy - Romanian Academy, Calea 13 Septembrie 13, Sector 5, 050711, Bucharest, Bucharest, Romania"
+    orcid: "https://orcid.org/0000-0003-2013-5589"
+    email: calin.comes@umfst.ro
+version: 0.3.0
+license: MIT
+keywords:
+  - recurrent events
+  - survival analysis
+  - Andersen-Gill
+  - Mittag-Leffler distribution
+  - fractional Poisson process
+  - inverse stable subordinator
+date-released: 2026-10-19
