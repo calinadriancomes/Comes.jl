@@ -16,7 +16,7 @@ authors:
       Economy - Romanian Academy, Calea 13 Septembrie 13, Sector 5, 050711, Bucharest, Bucharest, Romania"
     orcid: "https://orcid.org/0000-0003-2013-5589"
     email: calin.comes@umfst.ro
-version: 0.3.0
+version: 0.4.0
 license: MIT
 keywords:
   - recurrent events

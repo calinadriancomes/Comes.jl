@@ -5,15 +5,36 @@
 # bootstrapul parametric al lui α = 1 | θ și raportul (în engleză).
 
 const Z95 = 1.959963984540054
-const DECISIONS = Dict("memorie" => "memory", "eterogenitate" => "heterogeneity", "tendinta" => "trend",
-                       "poisson" => "Poisson (Cox true)", "fara_memorie" => "no memory, undecided between heterogeneity and trend",
-                       "memorie_eterogenitate" => "memory + heterogeneity",
-                       "nedecis" => "departure from Poisson, undecided between memory and heterogeneity",
-                       "memorie_sau_tendinta" => "memory (+ heterogeneity) or trend, undecided",
-                       "comutare" => "switching risk (MMPP + gamma)", "memorie_sau_comutare" => "memory or switching risk, undecided")
-const MODEL4 = Dict("memorie" => "memorie", "eterogenitate" => "gamma", "memorie_eterogenitate" => "combinat",
-                    "tendinta" => "nhpp", "memorie_sau_tendinta" => "combinat")
-const MEMORY_CLAIMS = ("memorie", "memorie_eterogenitate", "memorie_sau_tendinta")
+const DECISIONS = Dict("memory" => "memory", "heterogeneity" => "heterogeneity", "trend" => "trend",
+                       "poisson" => "Poisson (Cox true)", "no_memory" => "no memory, undecided between heterogeneity and trend",
+                       "memory_heterogeneity" => "memory + heterogeneity",
+                       "undecided" => "departure from Poisson, undecided between memory and heterogeneity",
+                       "memory_or_trend" => "memory (+ heterogeneity) or trend, undecided",
+                       "switching" => "switching risk (MMPP + gamma)", "memory_or_switching" => "memory or switching risk, undecided")
+const MODEL4 = Dict("memory" => "memory", "heterogeneity" => "gamma", "memory_heterogeneity" => "combined",
+                    "trend" => "nhpp", "memory_or_trend" => "combined")
+const MEMORY_CLAIMS = ("memory", "memory_heterogeneity", "memory_or_trend")
+
+"""
+    CODES_0_3
+
+The verdict and model codes of version 0.3.0 (Romanian, as in the Python package) mapped to the codes from 0.4.0, which
+are English and the same in the Julia, Python and R packages: `"memory"`, `"heterogeneity"`, `"trend"`, `"poisson"`,
+`"no_memory"`, `"memory_heterogeneity"`, `"undecided"`, `"memory_or_trend"`, `"switching"`, `"memory_or_switching"`,
+and the models `"memory"`, `"gamma"`, `"combined"`, `"nhpp"`, `"mmpp"`. Use it to read results saved with 0.3.0.
+
+```jldoctest
+julia> using Comes
+
+julia> CODES_0_3["memorie_sau_comutare"]
+"memory_or_switching"
+```
+"""
+const CODES_0_3 = Dict("memorie" => "memory", "eterogenitate" => "heterogeneity", "tendinta" => "trend",
+                       "poisson" => "poisson", "fara_memorie" => "no_memory", "memorie_eterogenitate" => "memory_heterogeneity",
+                       "nedecis" => "undecided", "memorie_sau_tendinta" => "memory_or_trend", "comutare" => "switching",
+                       "memorie_sau_comutare" => "memory_or_switching", "combinat" => "combined", "gamma" => "gamma",
+                       "nhpp" => "nhpp", "mmpp" => "mmpp")
 
 # ---------------------------------------------------------------------------------------------------------------
 # The decisions
@@ -26,10 +47,10 @@ tests (V > 1.96); otherwise heterogeneity or trend by their Vuong comparison. Re
 """
 function tournament(p_mem, p_het, p_trend, v_mg, v_mn, v_gn)
     (p_mem < 0.05 || p_het < 0.05 || p_trend < 0.05) || return "poisson"
-    v_mg > Z95 && v_mn > Z95 && return "memorie"
-    v_gn > Z95 && return "eterogenitate"
-    v_gn < -Z95 && return "tendinta"
-    return "fara_memorie"
+    v_mg > Z95 && v_mn > Z95 && return "memory"
+    v_gn > Z95 && return "heterogeneity"
+    v_gn < -Z95 && return "trend"
+    return "no_memory"
 end
 
 """
@@ -41,12 +62,12 @@ memory claim.
 """
 function verdict4(p_alpha_given_theta, p_theta_given_alpha, p_joint, p_trend, v_combined_vs_trend)
     trend = p_trend < 0.05
-    trend && v_combined_vs_trend < -Z95 && return "tendinta"
+    trend && v_combined_vs_trend < -Z95 && return "trend"
     a = p_alpha_given_theta < 0.05; t = p_theta_given_alpha < 0.05
-    base = a && t ? "memorie_eterogenitate" : a ? "memorie" : t ? "eterogenitate" : (p_joint >= 0.05 ? "poisson" : "nedecis")
+    base = a && t ? "memory_heterogeneity" : a ? "memory" : t ? "heterogeneity" : (p_joint >= 0.05 ? "poisson" : "undecided")
     if trend && v_combined_vs_trend <= Z95
-        return Dict("memorie" => "memorie_sau_tendinta", "memorie_eterogenitate" => "memorie_sau_tendinta",
-                    "eterogenitate" => "fara_memorie", "poisson" => "tendinta", "nedecis" => "nedecis")[base]
+        return Dict("memory" => "memory_or_trend", "memory_heterogeneity" => "memory_or_trend",
+                    "heterogeneity" => "no_memory", "poisson" => "trend", "undecided" => "undecided")[base]
     end
     return base
 end
@@ -59,18 +80,18 @@ combined) model in a Vuong test (V < −1.96) gives switching risk, an undecided
 """
 function verdict_switching(base, v_memory_vs_mmpp)
     base in MEMORY_CLAIMS || return base
-    v_memory_vs_mmpp < -Z95 && return "comutare"
-    v_memory_vs_mmpp <= Z95 && base != "memorie_sau_tendinta" && return "memorie_sau_comutare"
+    v_memory_vs_mmpp < -Z95 && return "switching"
+    v_memory_vs_mmpp <= Z95 && base != "memory_or_trend" && return "memory_or_switching"
     return base
 end
 
 function _decide(fm, fg, fn)
     v_mg = vuong(fm.ll_subject, fg.ll_subject); v_mn = vuong(fm.ll_subject, fn.ll_subject); v_gn = vuong(fg.ll_subject, fn.ll_subject)
     dec = tournament(fm.p_alpha_eq_1, fg.p_theta_eq_0, fn.p_k_eq_1, v_mg.V, v_mn.V, v_gn.V)
-    chosen = dec == "memorie" ? fm : dec == "tendinta" ? fn : fg
+    chosen = dec == "memory" ? fm : dec == "trend" ? fn : fg
     return (decision = dec, V_mg = v_mg.V, V_mn = v_mn.V, V_gn = v_gn.V, p_mg = v_mg.p, p_mn = v_mn.p, p_gn = v_gn.p,
             coef = chosen.coef, se_coef = chosen.se_coef, se_coef_robust = chosen.se_coef_robust,
-            model = dec == "memorie" ? "memorie" : dec == "tendinta" ? "nhpp" : "gamma")
+            model = dec == "memory" ? "memory" : dec == "trend" ? "nhpp" : "gamma")
 end
 
 # The three models on exact times (d) or on occupancy (o), the tournament, and with `combined` the combined model and
@@ -87,7 +108,7 @@ function _fit_three(d, o; combined::Bool = true)
     v = vuong(fc.ll_subject, fn.ll_subject)
     dec = verdict4(fc.p_alpha_eq_1, fc.p_theta_eq_0, fc.p_joint, fn.p_k_eq_1, v.V)
     m4 = get(MODEL4, dec, "gamma")
-    chosen = m4 == "memorie" ? fm : m4 == "combinat" ? fc : m4 == "nhpp" ? fn : fg
+    chosen = m4 == "memory" ? fm : m4 == "combined" ? fc : m4 == "nhpp" ? fn : fg
     return merge(out, (combined = fc, V_cn = v.V, p_cn = v.p, verdict4 = dec, coef4 = chosen.coef,
                        se_coef4_robust = chosen.se_coef_robust, model4 = m4))
 end
@@ -103,7 +124,7 @@ function _fit_switching(d, block, combined, o)
         coef = block.tournament.coef; se = block.tournament.se_coef_robust; model = block.tournament.model
     end
     dec = verdict_switching(base, v_use)
-    dec == "comutare" && ((coef, se, model) = (fs.coef, fs.se_coef_robust, "mmpp"))
+    dec == "switching" && ((coef, se, model) = (fs.coef, fs.se_coef_robust, "mmpp"))
     return (fit = fs, V_ms = v_m.V, p_ms = v_m.p, V_cs = v_c.V, p_cs = v_c.p, V_ns = v_n.V, p_ns = v_n.p, base = base,
             verdict5 = dec, coef5 = coef, se_coef5_robust = se, model5 = model, observation = o === nothing ? "exact" : "occupancy",
             grid = o === nothing ? NaN : o.Delta)
@@ -280,18 +301,19 @@ A named tuple with `desc`, `diag`, `exact` (the fits on the recorded times: `mem
 with `combined`, `combined`, `V_cn`, `verdict4`, `coef4`, `se_coef4_robust`, `model4`), `occupancy` and `grids` (the same
 on the occupancy data), `coarsening`, `effective` (index of the primary grid, 0-based as in Python, or `nothing`),
 `primary` (`"exact"` or `"occupancy"`), `ag`, `first_event`, `verdict4`, `mmpp` and `verdict5` (with `mmpp`), `flexible`
-(with `flexible` on exact times, otherwise `nothing`), `bootstrap` (when requested), `warnings` (English) and the inputs. Decisions keep the codes of the Python package: `"memorie"`
-(memory), `"eterogenitate"` (heterogeneity), `"tendinta"` (trend), `"poisson"`, `"fara_memorie"` (no memory, undecided
-between heterogeneity and trend), `"memorie_eterogenitate"` (memory + heterogeneity), `"nedecis"` (departure from Poisson,
-undecided), `"memorie_sau_tendinta"` (memory or trend, undecided), `"comutare"` (switching risk) and
-`"memorie_sau_comutare"` (memory or switching risk, undecided); [`report`](@ref) writes them in words.
+(with `flexible` on exact times, otherwise `nothing`), `bootstrap` (when requested), `warnings` (English) and the inputs. Decisions have the codes of the Python and R packages: `"memory"`
+(memory), `"heterogeneity"` (heterogeneity), `"trend"` (trend), `"poisson"`, `"no_memory"` (no memory, undecided
+between heterogeneity and trend), `"memory_heterogeneity"` (memory + heterogeneity), `"undecided"` (departure from Poisson,
+undecided), `"memory_or_trend"` (memory or trend, undecided), `"switching"` (switching risk) and
+`"memory_or_switching"` (memory or switching risk, undecided); [`report`](@ref) writes them in words. Version 0.3.0 used Romanian codes:
+see [`CODES_0_3`](@ref).
 
 # Examples
 ```julia
 julia> r = analyze(read_cohort_csv("bladder.csv"); name = "bladder", unit = "months", grid = 1.0, extra_grids = [3.0, 6.0], mmpp = true);
 
 julia> r.primary, r.effective, r.verdict4, r.verdict5
-("occupancy", 1, "memorie_eterogenitate", "memorie_sau_comutare")
+("occupancy", 1, "memory_heterogeneity", "memory_or_switching")
 
 julia> print(report(r))
 ```
@@ -353,10 +375,10 @@ function analyze(d::RecurrentData; name::AbstractString = "", unit::AbstractStri
     dr > 2.0 && push!(warn, "Very coarse grid (Δ > 2 × median gap): α is weakly identified (sim09: SD about twice as large).")
     desc.n_events < 50 && push!(warn, "Only $(desc.n_events) events: model tests have low power; a 'Poisson' verdict may only mean lack of information.")
     rho = diag_.persistence
-    if tr.decision == "memorie" && isfinite(rho.z) && rho.z > Z95 && !combined
+    if tr.decision == "memory" && isfinite(rho.z) && rho.z > Z95 && !combined
         push!(warn, "Memory wins the tournament, but a significant ρ > 0 also points to heterogeneity: run the protocol with the combined model (combined=True).")
     end
-    tr.decision == "fara_memorie" &&
+    tr.decision == "no_memory" &&
         push!(warn, "The tournament rules out memory but cannot choose between heterogeneity and trend; the reported β is the gamma model's.")
     if combined && haskey(primary, :verdict4)
         fc = primary.combined

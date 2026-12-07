@@ -38,6 +38,14 @@ r = analyze(d; mmpp = true); print(report(r))           # the protocol: five mod
 s = simulate(zeros(500), [0.0], 5.0; alpha = 0.7)       # a simulated cohort in s.data
 ```
 
+## Changes in 0.4.0
+
+The codes of the verdicts and of the chosen model in the results of `analyze` are now in English, the same in the
+Julia, Python and R packages: `"memory"`, `"heterogeneity"`, `"trend"`, `"poisson"`, `"no_memory"`,
+`"memory_heterogeneity"`, `"undecided"`, `"memory_or_trend"`, `"switching"`, `"memory_or_switching"`, and the models
+`"memory"`, `"gamma"`, `"combined"`, `"nhpp"`, `"mmpp"`. Version 0.3.0 used Romanian codes; the exported `CODES_0_3`
+maps them to the new ones. No estimate, test or verdict changed.
+
 ## Documentation
 
 Every exported function has a docstring (`?fit_memory`). The manual is `docs/Comes.jl-manual.pdf` in the package's

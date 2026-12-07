@@ -82,6 +82,7 @@ genlaguerre_nodes
 ```@docs
 analyze
 report
+CODES_0_3
 tournament
 verdict4
 verdict_switching

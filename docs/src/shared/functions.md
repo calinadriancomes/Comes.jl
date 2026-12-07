@@ -18,6 +18,7 @@ conventions (`d`/`p`/`r` prefixes for distributions, S3 methods for printing), a
 | one-sided stable law | — (internal) | `StableOneSided`, `stable_cdf`, `stable_pdf` | — |
 | log-likelihoods | — (internal) | `loglik_obs`, `loglik_filter` | `loglik_memory`, `loglik_frailty_gamma`, `loglik_nhpp_weibull` |
 | analysis protocol | `analyze`, `report` | `analyze`, `report` (English) | `analyze` with its `print` report; `print`, `summary`, `coef`, `vcov`, `confint`, `logLik` methods for fits |
+| the codes of version 0.3.0 | `CODES_0_3` | `CODES_0_3` | `CODES_0_3` |
 | bootstrap of α = 1 given θ | `bootstrap_alpha_given_theta` | `bootstrap_alpha_given_theta` | `bootstrap_alpha_given_theta` |
 | gamma frailty | `fit_frailty_gamma` | `fit_frailty_gamma`, `loglik_frailty_gamma` | `fit_frailty_gamma` |
 | Weibull trend | `fit_nhpp_weibull` | `fit_nhpp_weibull`, `loglik_nhpp_weibull` | `fit_nhpp_weibull` |

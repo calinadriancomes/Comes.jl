@@ -1,6 +1,6 @@
 name = "Comes"
 uuid = "58b02f45-3ad6-449d-a944-c4e37704be64"
-version = "0.3.0"
+version = "0.4.0"
 authors = ["Calin-Adrian Comes"]
 
 [deps]

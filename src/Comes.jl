@@ -46,7 +46,7 @@ export loglik_poisson_occ, loglik_rounded_ml, loglik_rounded_gamma, loglik_round
 export fit_rounded_ml, fit_rounded_gamma, fit_rounded_nhpp, loglik_combined_occ
 export gauss_legendre, genlaguerre_nodes, loglik_mmpp, loglik_rounded_mmpp, mmpp_count_pmf, fit_mmpp, fit_rounded_mmpp
 export ag_fit, first_event_fit, tournament, verdict4, verdict_switching, persistence, stationarity, tail_flag, default_strata
-export describe_cohort, coarsening_test, analyze, report, bootstrap_alpha_given_theta
+export describe_cohort, coarsening_test, analyze, report, bootstrap_alpha_given_theta, CODES_0_3
 export gap_design, loglik_weibull_gap, fit_weibull_gap_frailty, frailty_diagnostic, complete_gaps, triplet_contrasts
 export exchangeability_test, tau_for_mean_events, positive_stable, simulate, simulate_mmpp, mmpp_moments
 export simulate_hawkes, hawkes_moments

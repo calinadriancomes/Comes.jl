@@ -137,20 +137,24 @@ matrices ``e^{(Q - zc\Lambda)\Delta}`` (empty cell) and ``e^{Q\Delta} - e^{(Q - 
 6. **Reported alongside**: Andersen–Gill (robust standard errors), the Cox model for the first event, warnings, and
    a report (`report`).
 
-The decisions are returned as codes:
+The decisions are returned as codes (in English from version 0.4.0; the Romanian codes of 0.3.0 are in the last
+column, and the table `CODES_0_3` of each package maps them to the new ones):
 
-| code | meaning |
-|---|---|
-| `"memorie"` | memory |
-| `"eterogenitate"` | heterogeneity |
-| `"tendinta"` | trend |
-| `"poisson"` | Poisson (the Cox / Andersen–Gill model is adequate) |
-| `"fara_memorie"` | no memory; undecided between heterogeneity and trend |
-| `"memorie_eterogenitate"` | memory + heterogeneity |
-| `"nedecis"` | departure from Poisson; undecided between memory and heterogeneity |
-| `"memorie_sau_tendinta"` | memory (possibly with heterogeneity) or trend; undecided |
-| `"comutare"` | switching risk (MMPP + gamma frailty); only with `mmpp=True` |
-| `"memorie_sau_comutare"` | memory or switching risk; undecided; only with `mmpp=True` |
+| code | meaning | code in 0.3.0 |
+|---|---|---|
+| `"memory"` | memory | `"memorie"` |
+| `"heterogeneity"` | heterogeneity | `"eterogenitate"` |
+| `"trend"` | trend | `"tendinta"` |
+| `"poisson"` | Poisson (the Cox / Andersen–Gill model is adequate) | `"poisson"` |
+| `"no_memory"` | no memory; undecided between heterogeneity and trend | `"fara_memorie"` |
+| `"memory_heterogeneity"` | memory + heterogeneity | `"memorie_eterogenitate"` |
+| `"undecided"` | departure from Poisson; undecided between memory and heterogeneity | `"nedecis"` |
+| `"memory_or_trend"` | memory (possibly with heterogeneity) or trend; undecided | `"memorie_sau_tendinta"` |
+| `"switching"` | switching risk (MMPP + gamma frailty); only with `mmpp=True` | `"comutare"` |
+| `"memory_or_switching"` | memory or switching risk; undecided; only with `mmpp=True` | `"memorie_sau_comutare"` |
+
+The model whose coefficients the procedure reports is coded `"memory"`, `"gamma"`, `"combined"`, `"nhpp"` or `"mmpp"`
+(in 0.3.0 `"memorie"` and `"combinat"` for the first and the third).
 
 A risk that switches between quiet and active states within each subject also produces bursts, and it is memory's
 closest impostor. In simulations of the size of the bladder trial (85 subjects, about 130 events), switching risk with a

@@ -263,16 +263,23 @@ end
         # Andersen–Gill and the decisions
         a = ag_fit(d.start, d.stop, d.event, d.X, d.id)
         @test round.(a.beta; digits = 3) == [0.808, -0.241] && round.(a.se_robust; digits = 3) == [0.121, 0.067]
-        @test tournament(0.01, 0.5, 0.5, 3.0, 2.5, 0.0) == "memorie" && tournament(0.2, 0.2, 0.2, 0, 0, 0) == "poisson"
-        @test verdict4(0.01, 0.01, 0.001, 0.5, 0.0) == "memorie_eterogenitate"
-        @test verdict4(0.01, 0.5, 0.01, 0.01, 1.0) == "memorie_sau_tendinta"
-        @test verdict_switching("memorie_eterogenitate", -0.06) == "memorie_sau_comutare"
-        @test verdict_switching("memorie", -2.5) == "comutare" && verdict_switching("eterogenitate", -5.0) == "eterogenitate"
+        @test tournament(0.01, 0.5, 0.5, 3.0, 2.5, 0.0) == "memory" && tournament(0.2, 0.2, 0.2, 0, 0, 0) == "poisson"
+        @test verdict4(0.01, 0.01, 0.001, 0.5, 0.0) == "memory_heterogeneity"
+        @test verdict4(0.01, 0.5, 0.01, 0.01, 1.0) == "memory_or_trend"
+        @test verdict_switching("memory_heterogeneity", -0.06) == "memory_or_switching"
+        @test verdict_switching("memory", -2.5) == "switching" && verdict_switching("heterogeneity", -5.0) == "heterogeneity"
+        # the codes of 0.3.0 (Romanian) map onto the decision codes and the model codes of 0.4.0
+        @test Set(CODES_0_3[k] for k in ("memorie", "eterogenitate", "tendinta", "poisson", "fara_memorie",
+                                        "memorie_eterogenitate", "nedecis", "memorie_sau_tendinta", "comutare",
+                                        "memorie_sau_comutare")) == Set(keys(Comes.DECISIONS))
+        @test all(v -> v in values(CODES_0_3), values(Comes.MODEL4))
         # the protocol on cgd: the Python verdict and the same warning texts
         R30 = JSON3.read(read(joinpath(REFS, "python_ref30.json"), String))
         cgd = read_cohort_csv(joinpath(REFS, "cgd.csv"))
         r = analyze(cgd; name = "cgd", unit = "days", grid = 1.0, mmpp = true)
-        @test r.primary == R30.cgd.primary && r.verdict4 == R30.cgd.verdict4 && r.verdict5 == R30.cgd.verdict5
+        # the reference was written by the Python package 0.3, with its codes
+        @test r.primary == R30.cgd.primary && r.verdict4 == CODES_0_3[String(R30.cgd.verdict4)] &&
+              r.verdict5 == CODES_0_3[String(R30.cgd.verdict5)]
         @test r.warnings == [String(w) for w in R30.cgd.warnings_en]
         @test isapprox(r.diag.persistence.rho, R30.cgd.diag.rho; atol = 1e-12) && isapprox(r.diag.stationarity.tau_s, R30.cgd.diag.tau_s; atol = 1e-12)
         @test occursin("Verdict of the procedure with five models", report(r))
