@@ -3,3 +3,6 @@ Comes = "58b02f45-3ad6-449d-a944-c4e37704be64"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
 SpecialFunctions = "276daf66-3868-5448-9aa4-cd146d93841b"
+
+[compat]
+Documenter = "1"

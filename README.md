@@ -1,5 +1,10 @@
 # Comes.jl — COMES: COx with MEmory via Stable subordinators
 
+[![Stable](https://img.shields.io/badge/docs-stable-blue.svg)](https://calinadriancomes.github.io/Comes.jl/stable/)
+[![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://calinadriancomes.github.io/Comes.jl/dev/)
+[![Build Status](https://github.com/calinadriancomes/Comes.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/calinadriancomes/Comes.jl/actions/workflows/CI.yml?query=branch%3Amain)
+[![Coverage](https://codecov.io/gh/calinadriancomes/Comes.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/calinadriancomes/Comes.jl)
+
 *Recurrent events with memory: regression on an operational clock. The Julia package.*
 
 `Comes.jl` is the Julia implementation of the methods of the Python and R packages `comes`: the Mittag-Leffler law, evaluated
@@ -48,15 +53,17 @@ maps them to the new ones. No estimate, test or verdict changed.
 
 ## Documentation
 
-Every exported function has a docstring (`?fit_memory`). The manual is `docs/Comes.jl-manual.pdf` in the package's
-repository: the model and its competitors, a tutorial on the example data and the reference of every function. It is
-built from `docs/` with Documenter.jl (`julia docs/setup_docs.jl` once, then `julia --project=docs docs/make.jl`).
+Every exported function has a docstring (`?fit_memory`). The manual is at
+https://calinadriancomes.github.io/Comes.jl/stable/ (the registered version; `dev/` follows the main branch): the model
+and its competitors, a tutorial on the example data and the reference of every function. Its examples are doctests,
+checked on every commit. The same manual as a PDF is `docs/Comes.jl-manual.pdf` in the repository. It is built from
+`docs/` with Documenter.jl (`julia docs/setup_docs.jl` once, then `julia --project=docs docs/make.jl`).
 
 ## Tests
 
 ```julia
 using Pkg
-Pkg.test("Comes")          # 376 tests; about a quarter of an hour on one thread, after the first precompilation
+Pkg.test("Comes")          # 378 tests; about a quarter of an hour on one thread, after the first precompilation
 ```
 
 The tests compare every function with reference values computed by the Python package (`test/python_refs.json` and

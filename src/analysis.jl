@@ -1,5 +1,5 @@
-# analysis.jl — the analysis protocol as one function (session 33)
-# RO: port din analysis.py (ca sesiunea 30 în R): descrierea, diagnosticele fără model (ρ, τ_s, coada), cele trei modele
+# analysis.jl — the analysis protocol as one function
+# RO: port din analysis.py (ca în pachetul R): descrierea, diagnosticele fără model (ρ, τ_s, coada), cele trei modele
 # și turneul, modelul combinat (verdictul cu patru modele), testul de grosiere și grila efectivă, concurentul MMPP
 # (verdictul cu cinci modele), AG și Cox pe primul eveniment, avertismentele (textele englezești ale pachetului Python),
 # bootstrapul parametric al lui α = 1 | θ și raportul (în engleză).

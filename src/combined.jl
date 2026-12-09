@@ -1,4 +1,4 @@
-# combined.jl — memory and gamma frailty in one likelihood, exact times (port of combined.py; session 31)
+# combined.jl — memory and gamma frailty in one likelihood, exact times (port of combined.py)
 # RO: modelul combinat memorie + fragilitate gamma pe timpi exacți: integrala pe Z prin trapezul în log z pe ferestre
 # proprii fiecărui subiect (aceleași ferestre și pași ca în Python și R); derivatele exacte prin ForwardDiff.
 
@@ -54,7 +54,7 @@ function _combined_core(α, θ, lin::AbstractVector, ex::ExactData; safety = 1.0
     G1a = gamma(1 + α)
     T = promote_type(typeof(α), typeof(θ), eltype(lin))
     out = Vector{T}(undef, ex.n)
-    Threads.@threads for i in 1:ex.n                              # the subjects in parallel (session 33)
+    Threads.@threads for i in 1:ex.n                              # the subjects in parallel
         m = ex.m[i]; a = m + k
         expo = exp(lin[i]) * ex.T[i]^α / G1a
         ystar = log((k + m) / (k + expo))
@@ -150,7 +150,7 @@ function fit_combined(d::RecurrentData; alpha_bounds = (0.3, 1.0), theta_max::Fl
     upper = vcat(alpha_bounds[2] - BOUNDARY_TOL / 10, theta_max, a0 + 6.0, b0 .+ 4.0)
     best = nothing
     grad(x, f0) = ForwardDiff.gradient(nll, x)
-    for s0 in starts                                              # projected L-BFGS with the exact gradient (session 33)
+    for s0 in starts                                              # projected L-BFGS with the exact gradient
         res = _lbfgsb(nll, grad, clamp.(s0, lower .+ 1e-9, upper .- 1e-9), lower, upper; ftol = 1e-11, pgtol = 1e-7, iterations = 1000)
         (best === nothing || res.minimum < best.minimum) && (best = res)
     end

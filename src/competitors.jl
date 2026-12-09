@@ -1,4 +1,4 @@
-# competitors.jl — the competitors of the memory model on exact times: gamma frailty, Weibull trend, Vuong (session 31)
+# competitors.jl — the competitors of the memory model on exact times: gamma frailty, Weibull trend, Vuong
 # RO: concurenții modelului cu memorie pe timpi exacți (port din frailty.py și nhpp.py), cu derivatele exacte prin ForwardDiff.
 
 const THETA_TOL = 1e-6

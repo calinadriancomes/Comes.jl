@@ -1,4 +1,4 @@
-# ag.jl — Andersen–Gill and the Cox model for the first event (session 33)
+# ag.jl — Andersen–Gill and the Cox model for the first event
 # RO: port din ag.py: verosimilitatea parțială Breslow pe rânduri (start, stop], Newton–Raphson, varianța model și cea
 # robustă Lin–Wei (sandwich pe reziduurile de scor adunate pe subiect); reproduce survival::coxph(..., ties = "breslow").
 

@@ -1,4 +1,4 @@
-# combined_occ.jl — the combined memory + gamma frailty model on occupancy data (session 32)
+# combined_occ.jl — the combined memory + gamma frailty model on occupancy data
 # RO: modelul combinat pe ocupare (port din combined.py): nodurile trapezului în log z stau pe o grilă comună în
 # u = log(μᵢ z), ca matricea de tranziție a unui nod să fie construită o singură dată pentru toți subiecții care îl
 # folosesc; subiecții fără celulă ocupată au forma închisă. Matricele lipsă se construiesc în paralel.

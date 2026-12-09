@@ -1,5 +1,5 @@
-# mmpp.jl — the switching-risk competitor: a two-state Markov-modulated Poisson process with gamma frailty (session 33)
-# RO: riscul care comută (port din mmpp.py, ca sesiunea 29 în R): algoritmul înainte cu exponențialele 2 × 2 în formă
+# mmpp.jl — the switching-risk competitor: a two-state Markov-modulated Poisson process with gamma frailty
+# RO: riscul care comută (port din mmpp.py, ca în pachetul R): algoritmul înainte cu exponențialele 2 × 2 în formă
 # închisă, renormalizat după fiecare rând; fragilitatea gamma integrată cu Gauss–Legendre în log z; aceeași
 # verosimilitate pe ocupare, cu matricele de tranziție ale unei celule; optimizatorul _lbfgsb, cu
 # derivatele exacte (ForwardDiff): nodurile cvadraturii depind de parametri numai prin cuantilele gamma
@@ -244,7 +244,7 @@ function _mmpp_occ_frailty(o, c, θ, rho, q_lh, q_hl, n_nodes)
         z_lo = max(_ginv_lower(sv, 1e-13), fl) / _val(r_fast)
         z_hi = _ginv_upper(sv, 1e-13) / _val(r_slow)
         # only a degenerate span is widened: for small θ the integrand is narrow (width ≈ 1/√s in log z), and widening
-        # a natural span shorter than log 2 left too few nodes on it (Δ log L up to +48 at θ = 1.5e-6; session 33)
+        # a natural span shorter than log 2 left too few nodes on it (Δ log L up to +48 at θ = 1.5e-6)
         z_hi = z_hi > z_lo ? z_hi : 2 * z_lo
         yl = log(z_lo); yh = log(z_hi); half = (yh - yl) / 2; mid = (yl + yh) / 2
         v = Vector{eltype(out)}(undef, n_nodes)

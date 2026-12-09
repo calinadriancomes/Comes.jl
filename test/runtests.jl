@@ -1,4 +1,4 @@
-# runtests.jl — Comes.jl față de pachetul Python comes / against the Python package (session 17)
+# runtests.jl — Comes.jl față de pachetul Python comes / against the Python package
 # References: test/python_refs.json and the files in test/refs/ (values computed with the Python package, test cohorts);
 # the tests read only files shipped with the package.
 # Run: `using Pkg; Pkg.test("Comes")`, or `julia --project=test test/runtests.jl` from the package directory.
@@ -103,7 +103,7 @@ end
         @test all(isapprox.(m.coef, collect(rp.coef); atol = 0.02))
     end
 
-    @testset "concurenții și modelul combinat (sesiunea 31) față de Python" begin
+    @testset "concurenții și modelul combinat față de Python" begin
         R26 = JSON3.read(read(joinpath(REFS, "python_ref26.json"), String))
         R27 = JSON3.read(read(joinpath(REFS, "python_ref27.json"), String))
         nums(x) = Float64[v === nothing ? NaN : Float64(v) for v in x]
@@ -157,7 +157,7 @@ end
         @test all(isapprox.(g, num; rtol = 1e-6))
     end
 
-    @testset "datele pe grilă (sesiunea 32) față de Python" begin
+    @testset "datele pe grilă față de Python" begin
         R27 = JSON3.read(read(joinpath(REFS, "python_ref27.json"), String))
         nums(x) = Float64[v === nothing ? NaN : Float64(v) for v in x]
         for ef in R27.efun
@@ -215,7 +215,7 @@ end
         @test loglik_rounded_ml([1.0, -0.3, 0.4, -0.1], o) ≈ loglik_rounded_nhpp([0.0, 0.3, 0.4, -0.1], o) rtol = 1e-12
     end
 
-    @testset "riscul care comută și protocolul (sesiunea 33) față de Python" begin
+    @testset "riscul care comută și protocolul față de Python" begin
         R29 = JSON3.read(read(joinpath(REFS, "python_ref29.json"), String))
         nums(x) = Float64[v === nothing ? NaN : Float64(v) for v in x]
         x, w = gauss_legendre(64)
@@ -245,7 +245,7 @@ end
         fo(q) = sum(Comes._mmpp_occ_loglik_vec(q, o))
         gfo = [(e = zeros(7); e[j] = 1e-5; (fo(q .+ e) - fo(q .- e)) / 2e-5) for j in 1:7]
         @test maximum(abs.(ForwardDiff.gradient(fo, q) .- gfo)) < 1e-5
-        # the occupancy rule at small θ (the span is widened only when degenerate; session 33)
+        # the occupancy rule at small θ (the span is widened only when degenerate)
         par = (0.0207254653, 0.9621752682, 2.1605106363, 2.3237232220, [0.6470615084, -0.2345476685])
         ll0 = sum(loglik_rounded_mmpp(o, 0.0, par...))
         for th in (1.5e-6, 1e-5, 1e-4)
@@ -288,7 +288,7 @@ end
         b2 = bootstrap_alpha_given_theta(bl, fit_frailty_gamma(bl), 2.0; B = 4, seed = 7)
         @test b1.lrt == b2.lrt && 0 < b1.p <= 1
     end
-    @testset "intervalele, diagnosticele și simulatoarele (sesiunea 38) față de Python" begin
+    @testset "intervalele, diagnosticele și simulatoarele față de Python" begin
         R35 = JSON3.read(read(joinpath(REFS, "python_ref35.json"), String))
         nm35(x) = Float64[v === nothing ? NaN : Float64(v) for v in x]
         bl = read_cohort_csv(joinpath(REFS, "bladder.csv"))

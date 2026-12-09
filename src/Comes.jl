@@ -4,23 +4,24 @@
 COMES — COx with MEmory via Stable subordinators: recurrent events with memory, regression on an operational clock.
 
 Each subject's events form a Poisson process run on its own random operational clock, the inverse α-stable
-subordinator, with the covariates acting on the operational rate; α = 1 is the Andersen–Gill model. `Comes.jl` is the
-Julia core of the project: the Mittag-Leffler law and the maximum likelihood estimator `fit_memory`, the one-sided
-stable law with the tables used by the forward filter, and the forward-filter likelihood of the flexible operational
-baseline with its fit `fit_memcox`. Every function is validated against the Python package `comes`. Derivatives come
-from automatic differentiation (ForwardDiff.jl): exact in every parameter for `fit_memory`, and exact in the baseline
-rates and the regression coefficients for the filter (α enters the filter through tabulated stable kernels and is
-handled by central differences).
+subordinator, with the covariates acting on the operational rate; α = 1 is the Andersen–Gill model. The package has:
 
-Since session 31 it also has the competitors of the memory model on exact times (`fit_frailty_gamma`,
-`fit_nhpp_weibull`), the Vuong test (`vuong`) and the combined memory + frailty model (`fit_combined`), and since
-session 32 the grid-recorded (occupancy) versions of all of them (`occupancy_from_cohort`, `fit_rounded_ml`,
-`fit_rounded_gamma`, `fit_rounded_nhpp`, `fit_combined` on an `Occupancy`), so that the Python, R and Julia packages run
-the same models. Since session 38 it also has the Weibull gap-time model with frailty (`fit_weibull_gap_frailty`), the
-two diagnostics of the protocol (`frailty_diagnostic`, parametric; `exchangeability_test`) and the simulators
-(`simulate`, `simulate_mmpp`, `simulate_hawkes`) with their closed-form moments.
+- the memory model: the Mittag-Leffler law and the maximum likelihood estimator `fit_memory`, and the flexible
+  operational baseline `fit_memcox` (the one-sided stable law and the forward-filter likelihood);
+- its competitors on exact times: gamma frailty (`fit_frailty_gamma`), Weibull trend (`fit_nhpp_weibull`), the combined
+  memory + frailty model (`fit_combined`), the switching risk (`fit_mmpp`), and the Vuong test (`vuong`);
+- the same models on grid-recorded (occupancy) data (`occupancy_from_cohort`, `fit_rounded_ml`, `fit_rounded_gamma`,
+  `fit_rounded_nhpp`, `fit_combined` on an `Occupancy`, `fit_rounded_mmpp`);
+- the analysis protocol `analyze`, which decides between the models, with its `report`;
+- the Weibull gap-time model with frailty (`fit_weibull_gap_frailty`), the frailty diagnostic (`frailty_diagnostic`,
+  parametric) and the exchangeability test (`exchangeability_test`);
+- the simulators (`simulate`, `simulate_mmpp`, `simulate_hawkes`) with their closed-form moments.
 
-Start with `example_cohort()`, `fit_memory` and `fit_memcox`; the manual is in `docs/`.
+Derivatives come from automatic differentiation (ForwardDiff.jl) wherever the likelihood allows. The same models are
+implemented in the Python and R packages `comes`, and every function is validated against the Python package.
+
+Start with `example_cohort()`, `fit_memory` and `analyze`; the manual is at
+https://calinadriancomes.github.io/Comes.jl/.
 """
 module Comes
 

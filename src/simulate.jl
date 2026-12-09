@@ -1,4 +1,4 @@
-# simulate.jl — the simulators: memory, frailty and trend, switching risk, contagion (session 38)
+# simulate.jl — the simulators: memory, frailty and trend, switching risk, contagion
 # RO: generatorii din ctrw.py și impostors.py: modelul cu memorie și concurenții lui (fragilitate gamma, linie de bază
 # Weibull), riscul care comută (MMPP cu două stări) și contagiunea (Hawkes cu nucleu exponențial), cu momentele închise.
 # Aceleași legi ca în Python și R; numerele aleatoare diferă (alt generator).

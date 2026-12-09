@@ -1,4 +1,4 @@
-# gaptime.jl — the usual gap-time model and the two diagnostics of the protocol (session 38)
+# gaptime.jl — the usual gap-time model and the two diagnostics of the protocol
 # RO: modelul Weibull pe intervale cu fragilitate gamma comună (port din gaptime.py), diagnosticul fragilităților în
 # varianta parametrică și testul de schimbabilitate al tripletelor (port din impostors.py), cu derivatele exacte.
 

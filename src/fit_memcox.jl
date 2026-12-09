@@ -1,10 +1,10 @@
-# fit_memcox.jl — the flexible operational baseline (session 17)
+# fit_memcox.jl — the flexible operational baseline
 # RO: modelul flexibil („Cox cu ceas cu memorie"). fit_memcox: optimizarea comună în (α, log λ₁ … log λ_K, β) cu L-BFGS
 # în cutie; gradientul e exact în (log λ, β) (ForwardDiff prin filtru) și prin diferențe centrale în α (pasul 5e-3: α
 # intră prin tabelele nucleului, interpolate liniar). fit_memcox_profile: α prin Brent pe profil (mai lent, pentru
-# verificare). SE: Hessiana exactă în (log λ, β), derivatele în α prin diferențe centrale cu pasul 1e-2 (theory §19.3);
+# verificare). SE: Hessiana exactă în (log λ, β), derivatele în α prin diferențe centrale cu pasul 1e-2;
 # sandwich pe subiecți cu scorurile exacte în (log λ, β). Frontiera α = 1 (NHPP pe bucăți în timp fizic, formă închisă),
-# tăieturile implicite și unirea bucăților sărace: sesiunea 38 (ca în Python și R).
+# tăieturile implicite și unirea bucăților sărace: ca în Python și R.
 
 """
     default_cuts(alpha_ref, tau, K; fracs = nothing)

@@ -1,4 +1,4 @@
-# occupancy.jl — grid-recorded (occupancy) data: the exact likelihood of the occupied-cell pattern (session 32)
+# occupancy.jl — grid-recorded (occupancy) data: the exact likelihood of the occupied-cell pattern
 # RO: datele pe grilă (port din rounded.py și din partea pe ocupare a lui combined.py, ca nucleul C++ al pachetului R):
 # filtrul spectral al vârstei cu matricea de tranziție în formă închisă, memoria, gamma și tendința pe ocupare, modelul
 # combinat pe ocupare. Pe ocupare derivatele sunt prin diferențe finite, cu pașii din Python și R (nodurile Gauss–Jacobi

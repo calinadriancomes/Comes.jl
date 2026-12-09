@@ -104,7 +104,7 @@ end
 _rfft_cols(W::AbstractMatrix{Float64}, nfft::Int) = (P = zeros(nfft, size(W, 2)); P[1:size(W, 1), :] .= W; rfft(P, 1))
 
 # convoluția directă, O(S²) pe coloană: fiecare celulă își are propria rotunjire (FFT-ul împrăștie eroarea relativă a
-# celor mai mari valori peste toate celulele, iar vectorii filtrului acoperă zeci de ordine de mărime; sesiunea 17)
+# celor mai mari valori peste toate celulele, iar vectorii filtrului acoperă zeci de ordine de mărime)
 function _conv_direct(B::AbstractMatrix{T}, W::AbstractMatrix{Float64}, S::Int) where {T}
     C = zeros(T, S, size(B, 2))
     Threads.@threads for j in 1:size(B, 2)              # coloanele (subiecții) sunt independente: fire de execuție
